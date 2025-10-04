@@ -1,0 +1,49 @@
+
+
+.tf-quicklink-item a{
+    transition: all, .5s ease-in;
+}
+
+.tf-quicklink-item a:hover{
+    color: red;
+}
+
+.user-credantial{
+    display: flex;
+}
+.user-credantial img{
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 1px solid grey;
+}
+
+.user-credantial .user-detail{
+    margin-left: .5em;
+}
+.user-credantial .user-detail h4{
+    font-size: 25px;
+    font-weight: 600;
+    line-height: 30px;
+    margin-bottom: .5em;
+}
+.user-credantial .user-detail p{
+    font-size: 14px;
+    line-height: 19px;
+}
+
+.user-block{
+    display: flex;
+    padding: .5em 0;
+}
+.user-block .user-name{
+    font-size: 18px;
+    margin-left: .5em;
+}
+
+.logout{
+    position: absolute;
+    top: 20px;
+    right: 15px;
+    z-index: 999;
+}

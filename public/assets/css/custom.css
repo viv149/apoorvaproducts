@@ -1,0 +1,88 @@
+/*------------------------------------------------------------------
+    File Name: custom.css
+-------------------------------------------------------------------*/
+
+/** ADD YOUR AWESOME CODES HERE **/
+
+
+
+/* Add this CSS to your stylesheet */
+
+.header_fixed {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    animation: slideDown 0.3s ease-in-out;
+    background: white; /* Ensure the header has a background when fixed */
+}
+
+.hide_topbar {
+    display: none;
+}
+
+@keyframes slideDown {
+    from {
+        top: -100px;
+    }
+    to {
+        top: 0;
+    }
+}
+
+
+/* Hide the menu button by default */
+#menu-button {
+    display: none;
+    cursor: pointer;
+}
+
+.menu-icon{
+    border: 2px solid #FA3432;
+    border-radius: 5px;
+    color: #FA3432;
+    padding: 10px;
+}
+
+
+.order-status-title:hover {
+    color: #FA3432;
+}
+
+
+/* Show the menu button and hide the menu on small screens */
+@media (max-width: 991px) {
+    #navbar_menu {
+        display: none;
+    }
+
+    #navbar_menu.open {
+        display: block;
+    }
+    #menu-button{
+        display: block;
+        cursor: pointer;
+        font-weight: 600;
+        width: 40px;
+        height: 40px;
+        position: absolute;
+        top: -67px;
+        right: 20px;
+    }
+
+    #navbar_menu.open .first-ul{
+        display: flex;
+        flex-direction: column;
+    }
+    #navbar_menu ul ul{
+        position: relative;
+    }
+
+}
+
+
+@media (max-width:574px){
+    #menu-button {
+        top: -54px;
+    }
+}

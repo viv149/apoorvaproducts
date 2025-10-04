@@ -1,0 +1,31 @@
+
+
+.dashboard-card{
+    transition: all, .3s ease-in-out;
+}
+.dashboard-card:hover{
+    background-color: #f0f0f0;
+}
+
+/* .order-status-title:hover{
+    color: #DB1215;
+} */
+.couponlist{
+    position: relative;
+    padding: 0 1em;
+    display: flex;
+}
+
+.couponlist:hover{
+    background-color: #f3f3f3;
+}
+
+.hr-line{
+    width: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    background-color: black;
+    margin: 0;
+    z-index: 99;
+}
