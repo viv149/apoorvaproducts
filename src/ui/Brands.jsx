@@ -50,7 +50,7 @@ export default function Brands({ brands }) {
                                         className="lazyload"
                                         data-src={`${BASE_URL}/${data.logo}`}
                                         src={`${BASE_URL}/${data.logo}`}
-                                        style={{ height: "100px", objectFit: "contain" }}
+                                        style={{ objectFit: "contain" }}
                                         alt={`${data.name || 'Brand'} logo`}
                                         width={200}
                                         height={100}

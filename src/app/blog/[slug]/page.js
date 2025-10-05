@@ -3,7 +3,14 @@ import BlogDetail from '@/components/blog/BlogDetail';
 import InnerBanner from '@/ui/InnerBanner';
 import { API_URL, BASE_URL } from '@/utils/Global';
 import React, { Suspense } from 'react'
+import dynamic from 'next/dynamic';
 
+
+// Dynamically import BlogDetail to ensure client-side rendering
+const DynamicBlogDetail = dynamic(() => import('@/components/blog/BlogDetail'), {
+    ssr: true,
+    loading: () => <div className="container py-5"><div className="text-center">Loading product...</div></div>
+});
 
 
 // Dynamic Metadata Generation

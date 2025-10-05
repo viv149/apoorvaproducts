@@ -11,7 +11,6 @@ import Image from 'next/image';
 import { useParams } from 'next/navigation';
 
 
-
 export default function BlogDetail({ blogs, singleBlog }) {
 
     const slug = useParams();
@@ -158,7 +157,7 @@ export default function BlogDetail({ blogs, singleBlog }) {
                                             />
                                         </Link>
                                         <div className="article-label">
-                                            <Link href="shop-collection-list" className="tf-btn style-2 btn-fill radius-3 animate-hover-btn">{data?.label}</Link>
+                                            <Link href={`/products/category/${data.category.id}`} className="tf-btn style-2 btn-fill radius-3 animate-hover-btn">{data?.category.name}</Link>
                                         </div>
                                     </div>
                                     <div className="article-content">

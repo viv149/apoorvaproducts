@@ -74,7 +74,7 @@ export default function ProductDetail({ data, gallery }) {
         setActiveImage(imageUrl);
     };
 
-    console.log("product details page", product);
+    
     useEffect(() => {
         if(!product){
             setLoading(true);

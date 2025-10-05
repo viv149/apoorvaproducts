@@ -82,7 +82,8 @@ export async function generateStaticParams() {
 
 
 export default async function page({searchParams}) {
-    const currentPage = await searchParams?.page || 1;
+    const params = await searchParams;
+    const currentPage = parseInt(params?.page) || 1;
     let productsData = {};
     let categoriesData = {};
     let rawData = {};
