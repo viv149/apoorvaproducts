@@ -84,7 +84,6 @@ export default async function Home() {
     bannerFour:  data.banner_four,
   }
 
-  console.log("Blog ", data.brandVisibility, data.brands);
   return (
     <React.Fragment>
       { data?.sliderVisibility ? <Slider sliders={data?.sliders}/>:<></> }

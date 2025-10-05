@@ -13,6 +13,42 @@ const DynamicBlogDetail = dynamic(() => import('@/components/blog/BlogDetail'), 
 });
 
 
+// Generate Static Paths for SSG
+export async function generateStaticParams() {
+    try {
+        const res = await fetch(`${API_URL}/blog`, { 
+            next: { revalidate: 10 },
+            headers: { Accept: "application/json" },
+        });
+        const resData = await res.json();
+        const totalPages = resData?.blogs?.last_page || 1;
+
+        console.log("Response Data:", resData); // Debugging line
+        console.log("Total Blog Pages:", totalPages); // Debugging line
+
+        let allblogs = [];
+
+        for (let n = 1; n <= totalPages; n++) {
+            const response = await fetch(`${API_URL}/blog?page=${n}`, {
+                headers: { Accept: "application/json" },
+            });
+            if (!response.ok) throw new Error(`Failed to fetch page ${n}`);
+            const data = await response.json();
+            if (Array.isArray(data?.products?.data)) {
+                allblogs = allblogs.concat(data.blogs.data);
+            }
+        }
+
+        return allblogs.map((post) => ({
+            slug: post.slug,
+        }));
+    } catch (error) {
+        console.error("Error fetching static params:", error);
+        return [];
+    }
+}
+
+
 // Dynamic Metadata Generation
 export async function generateMetadata({ params }) {
     const { slug } = await params;

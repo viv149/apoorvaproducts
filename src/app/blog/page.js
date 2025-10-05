@@ -40,7 +40,7 @@ export async function fetchBlogPageSeo() {
 // NEW: Define generateMetadata async function
 export async function generateMetadata() {
     const seo = await fetchBlogPageSeo();
-
+    
     return {
         title: "Apoorva Products | " + seo.page_name, // Use seo.page_name
         description: seo.seo_description,

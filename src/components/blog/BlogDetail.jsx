@@ -27,7 +27,6 @@ export default function BlogDetail({ blogs, singleBlog }) {
         return <div>Blog not found</div>;
     }
 
-    console.log("Single Blog ", singleBlog);
     return (
         <React.Fragment>
             <section className="blog-detail">
